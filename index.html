@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>r🤍x</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090509;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+}
+
+.scene {
+    text-align: center;
+}
+
+.flower {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: auto;
+}
+
+.petal {
+    position: absolute;
+    width: 75px;
+    height: 115px;
+    left: 50%;
+    top: 50%;
+    margin-left: -37px;
+    margin-top: -115px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(
+        160deg, #ffb1d0, #ff287b, #a50048
+    );
+    transform-origin: 50% 100%;
+    transform: rotate(var(--r)) scale(0);
+    animation: bloom 2s ease-out forwards;
+    box-shadow: 0 0 18px #ff287b;
+}
+
+@keyframes bloom {
+    to {
+        transform: rotate(var(--r)) scale(1);
+    }
+}
+
+.petal:nth-child(1) { --r: 0deg; }
+.petal:nth-child(2) { --r: 45deg; }
+.petal:nth-child(3) { --r: 90deg; }
+.petal:nth-child(4) { --r: 135deg; }
+.petal:nth-child(5) { --r: 180deg; }
+.petal:nth-child(6) { --r: 225deg; }
+.petal:nth-child(7) { --r: 270deg; }
+.petal:nth-child(8) { --r: 315deg; }
+
+.center {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(#ffb5d1, #e91e63);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    z-index: 5;
+    box-shadow: 0 0 30px #ff287b;
+    animation: appear 2s 1s both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+    to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+
+h1 {
+    color: #ff72a5;
+    font-size: 25px;
+    margin-top: 15px;
+    text-shadow: 0 0 15px #ff287b;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: up 6s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes up {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="flower">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+
+        <div class="center">r🤍x</div>
+    </div>
+
+    <h1>Forever 🤍</h1>
+</div>
+
+<script>
+function createHeart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💗";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
+
